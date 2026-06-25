@@ -42,7 +42,9 @@ def get_batch(split):
 		return()
 
 	starting_points=torch.randint(len(data)-block_size,(batch_size,))
-	
+	x=torch.stack([data[i:i+block_size] for i in starting_points])
+	y=torch.stacl([data[i+1:i+1+block_size] for i in starting_points])
+	x, y=x.to(device), y.to(device)
 
 
 
